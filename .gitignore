@@ -1,0 +1,16 @@
+.env
+.processed
+tmp/
+recordings/
+transcriptions/
+context.md
+
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+.DS_Store
+.idea/
+.vscode/

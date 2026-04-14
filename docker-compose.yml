@@ -1,0 +1,25 @@
+services:
+  watcher:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: meeting-transcriber
+    restart: unless-stopped
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ${RECORDINGS_DIR:-./recordings}:/app/recordings
+      - ${TRANSCRIPTIONS_DIR:-./transcriptions}:/app/transcriptions
+      - ${CONTEXT_FILE:-./context.md}:/app/context.md:ro
+      - ./tmp:/app/tmp
+      - ./.processed:/app/.processed
+    environment:
+      RECORDINGS_DIR: /app/recordings
+      TRANSCRIPTIONS_DIR: /app/transcriptions
+      TMP_DIR: /app/tmp
+      CONTEXT_FILE: /app/context.md
+      PROCESSED_LOG: /app/.processed
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY}
+      DEEPGRAM_LANGUAGE: ${DEEPGRAM_LANGUAGE:-en}
+      DEEPGRAM_MODEL: ${DEEPGRAM_MODEL:-nova-3}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-4-6}
