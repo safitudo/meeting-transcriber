@@ -24,7 +24,7 @@ DEEPGRAM_LANGUAGE = os.getenv("DEEPGRAM_LANGUAGE", "en")
 DEEPGRAM_MODEL = os.getenv("DEEPGRAM_MODEL", "nova-3")
 
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-opus-4-6")
+ANTHROPIC_MODEL = os.getenv("ANTHROPIC_MODEL", "claude-opus-4-8")
 
 for d in (RECORDINGS_DIR, TRANSCRIPTIONS_DIR, TMP_DIR):
     d.mkdir(parents=True, exist_ok=True)

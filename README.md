@@ -49,7 +49,7 @@ All settings come from environment variables (see `.env.example`).
 | `DEEPGRAM_LANGUAGE` | `en` | Deepgram language code |
 | `DEEPGRAM_MODEL` | `nova-3` | Deepgram model |
 | `ANTHROPIC_API_KEY` | — | Optional. Enables speaker identification |
-| `ANTHROPIC_MODEL` | `claude-opus-4-6` | Claude model for speaker ID |
+| `ANTHROPIC_MODEL` | `claude-opus-4-8` | Claude model for speaker ID |
 | `RECORDINGS_DIR` | `./recordings` | Host folder to watch |
 | `TRANSCRIPTIONS_DIR` | `./transcriptions` | Host folder for output `.txt` files |
 | `CONTEXT_FILE` | `./context.md` | Markdown file describing people + projects |
