@@ -52,6 +52,37 @@ Drop a `.mov`, `.mp4`, `.m4a`, `.mp3`, `.wav`, `.flac`, `.ogg`, or `.webm`
 file into `./recordings/`. When the file size stays stable for 10 seconds the
 watcher transcribes it and writes the result to `./transcriptions/`.
 
+## Recording your meetings
+
+This tool only *processes* recordings — it doesn't capture them. To get both
+sides of a call (your mic **and** the other participants' system audio) into a
+single file, you need to route audio into a recorder. Point the recorder's
+output at your `recordings/` folder and transcription happens automatically.
+
+**Recommended setup:**
+
+| Platform | Recorder | Audio routing |
+|---|---|---|
+| macOS | [OBS Studio](https://obsproject.com) (free) | [Loopback](https://rogueamoeba.com/loopback/) (paid) or [BlackHole](https://existential.audio/blackhole/) (free) |
+| Windows | [OBS Studio](https://obsproject.com) (free) | [VB-CABLE](https://vb-audio.com/Cable/) (free) or [VoiceMeeter](https://vb-audio.com/Voicemeeter/) |
+
+**Windows (OBS + VB-CABLE) in short:**
+
+1. Install [VB-CABLE](https://vb-audio.com/Cable/) and reboot. It adds a
+   virtual "CABLE Input/Output" audio device.
+2. In your meeting app (Zoom/Teams/etc.), set the **speaker** output to
+   `CABLE Input` so remote audio flows into the virtual cable. (To still hear
+   the call yourself, use VoiceMeeter, or "Listen to this device" on the CABLE
+   Output in Windows sound settings.)
+3. In **OBS**, add two audio sources: your **microphone** and the
+   **CABLE Output** (Audio Input Capture). Both are now mixed into the
+   recording.
+4. Set OBS's recording output folder to your `recordings/` folder, record the
+   meeting, and stop when done. The watcher picks up the file.
+
+> Recording calls may require consent from participants — check the rules for
+> your jurisdiction and company.
+
 ## Configuration
 
 All settings come from environment variables (see `.env.example`).
