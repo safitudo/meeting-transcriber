@@ -20,10 +20,13 @@ document you provide.
 
 ## Requirements
 
-- Docker + Docker Compose
+- Docker + Docker Compose (on Windows: Docker Desktop with the **WSL 2 backend**)
 - [Deepgram API key](https://deepgram.com) (required)
 - [Anthropic API key](https://console.anthropic.com) (optional — only for
   speaker identification)
+
+Works on macOS, Linux, and Windows. The pipeline runs inside a Linux
+container, so behavior is identical across hosts.
 
 ## Quick start
 
@@ -32,8 +35,18 @@ git clone https://github.com/safitudo/meeting-transcriber.git
 cd meeting-transcriber
 cp .env.example .env
 # edit .env with your DEEPGRAM_API_KEY (and optionally ANTHROPIC_API_KEY)
+
+# create the files Docker bind-mounts, so it doesn't create directories in
+# their place:
+touch .processed context.md        # macOS/Linux
+# Windows PowerShell: New-Item -ItemType File .processed,context.md -Force
+
 docker compose up --build
 ```
+
+> On **Windows**, run the above from PowerShell (or WSL) with Docker Desktop
+> running. Relative paths like `./recordings` work as-is; for absolute paths in
+> `.env`, use forward slashes, e.g. `RECORDINGS_DIR=C:/Users/you/Recordings`.
 
 Drop a `.mov`, `.mp4`, `.m4a`, `.mp3`, `.wav`, `.flac`, `.ogg`, or `.webm`
 file into `./recordings/`. When the file size stays stable for 10 seconds the
@@ -79,6 +92,8 @@ with the raw `SPEAKER_XX` labels — the pipeline still works.
 
 ## Running without Docker
 
+macOS/Linux:
+
 ```bash
 pip install anthropic deepgram-sdk python-dotenv
 export DEEPGRAM_API_KEY=...
@@ -86,14 +101,27 @@ export RECORDINGS_DIR=/path/to/recordings
 export TRANSCRIPTIONS_DIR=/path/to/transcriptions
 export CONTEXT_FILE=/path/to/context.md
 
-# one-shot batch
-python scripts/main.py
-
-# or run the watcher
-python scripts/watcher.py
+python scripts/main.py      # one-shot batch
+python scripts/watcher.py   # or run the watcher
 ```
 
-`ffmpeg` must be on PATH for audio compression.
+Windows (PowerShell):
+
+```powershell
+pip install anthropic deepgram-sdk python-dotenv
+$env:DEEPGRAM_API_KEY="..."
+$env:RECORDINGS_DIR="C:/Users/you/Recordings"
+$env:TRANSCRIPTIONS_DIR="C:/Users/you/Transcriptions"
+$env:CONTEXT_FILE="C:/Users/you/context.md"
+
+python scripts\main.py      # one-shot batch
+python scripts\watcher.py   # or run the watcher
+```
+
+`ffmpeg` must be on PATH for audio compression (on Windows:
+`winget install Gyan.FFmpeg`, then reopen the terminal). All file I/O is
+UTF-8, so non-Latin names (Cyrillic, CJK) and emoji in transcripts work
+correctly on Windows.
 
 ## How it works
 
