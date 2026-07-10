@@ -26,8 +26,8 @@ def process(recording):
         output = format_transcript(labeled_entries, title)
         output_name = f"{filename}.txt" if filename else f"{recording.stem}.txt"
         output_path = TRANSCRIPTIONS_DIR / output_name
-        output_path.write_text(output)
-        with open(PROCESSED_LOG, "a") as f:
+        output_path.write_text(output, encoding="utf-8")
+        with open(PROCESSED_LOG, "a", encoding="utf-8") as f:
             f.write(f"{recording.stem}\n")
         print(f"  Saved: {output_path.name}", flush=True)
     except Exception as e:

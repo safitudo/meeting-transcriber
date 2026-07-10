@@ -5,6 +5,7 @@ through the diarization labels unchanged.
 """
 
 import json
+import re
 import anthropic
 from config import ANTHROPIC_API_KEY, ANTHROPIC_MODEL, CONTEXT_FILE
 
@@ -34,6 +35,14 @@ Rules:
 """
 
 
+def _safe_filename(name):
+    """Strip characters that are illegal in filenames on Windows/macOS/Linux."""
+    if not name:
+        return ""
+    name = re.sub(r'[<>:"/\\|?*]', "-", name).strip(". ")
+    return name[:80]
+
+
 def _passthrough(transcript_entries):
     return transcript_entries, ""
 
@@ -48,7 +57,7 @@ def identify_speakers(transcript_entries, recording_date=""):
         print("  No CONTEXT_FILE available; skipping speaker identification.", flush=True)
         return _passthrough(transcript_entries)
 
-    context = CONTEXT_FILE.read_text()
+    context = CONTEXT_FILE.read_text(encoding="utf-8")
     transcript_text = "\n".join(f"{e['speaker']}: {e['text']}" for e in transcript_entries)
 
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
@@ -93,7 +102,7 @@ def identify_speakers(transcript_entries, recording_date=""):
         return _passthrough(transcript_entries)
 
     speakers_map = result.get("speakers", {})
-    filename = result.get("filename", "")
+    filename = _safe_filename(result.get("filename", ""))
 
     labeled = [
         {"speaker": speakers_map.get(e["speaker"], e["speaker"]), "text": e["text"]}
